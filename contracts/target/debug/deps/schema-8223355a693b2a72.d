@@ -1,0 +1,8 @@
+/mnt/e/Subhan data/Subhan data/Desktop/Fracks/fracks-protocol-zigchain-main/fracks-protocol-zigchain-main/contracts/target/debug/deps/schema-8223355a693b2a72: compliance_contract/src/bin/schema.rs
+
+/mnt/e/Subhan data/Subhan data/Desktop/Fracks/fracks-protocol-zigchain-main/fracks-protocol-zigchain-main/contracts/target/debug/deps/schema-8223355a693b2a72.d: compliance_contract/src/bin/schema.rs
+
+compliance_contract/src/bin/schema.rs:
+
+# env-dep:CARGO_PKG_NAME=compliance_contract_cw
+# env-dep:CARGO_PKG_VERSION=0.1.0

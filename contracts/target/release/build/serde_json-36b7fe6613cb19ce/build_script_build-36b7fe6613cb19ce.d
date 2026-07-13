@@ -1,0 +1,5 @@
+/mnt/e/Subhan data/Subhan data/Desktop/Fracks/fracks-protocol-zigchain-main/fracks-protocol-zigchain-main/contracts/target/release/build/serde_json-36b7fe6613cb19ce/build_script_build-36b7fe6613cb19ce: /home/subhan/.cargo/registry/src/index.crates.io-6f17d22bba15001f/serde_json-1.0.150/build.rs
+
+/mnt/e/Subhan data/Subhan data/Desktop/Fracks/fracks-protocol-zigchain-main/fracks-protocol-zigchain-main/contracts/target/release/build/serde_json-36b7fe6613cb19ce/build_script_build-36b7fe6613cb19ce.d: /home/subhan/.cargo/registry/src/index.crates.io-6f17d22bba15001f/serde_json-1.0.150/build.rs
+
+/home/subhan/.cargo/registry/src/index.crates.io-6f17d22bba15001f/serde_json-1.0.150/build.rs:

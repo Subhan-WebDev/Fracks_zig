@@ -1,0 +1,12 @@
+/mnt/e/Subhan data/Subhan data/Desktop/Fracks/fracks-protocol-zigchain-main/fracks-protocol-zigchain-main/contracts/target/debug/deps/libserde-a67ebbe7e03ff67d.rmeta: /home/subhan/.cargo/registry/src/index.crates.io-6f17d22bba15001f/serde-1.0.228/src/lib.rs /home/subhan/.cargo/registry/src/index.crates.io-6f17d22bba15001f/serde-1.0.228/src/integer128.rs /home/subhan/.cargo/registry/src/index.crates.io-6f17d22bba15001f/serde-1.0.228/src/private/mod.rs /home/subhan/.cargo/registry/src/index.crates.io-6f17d22bba15001f/serde-1.0.228/src/private/de.rs /home/subhan/.cargo/registry/src/index.crates.io-6f17d22bba15001f/serde-1.0.228/src/private/ser.rs /mnt/e/Subhan\ data/Subhan\ data/Desktop/Fracks/fracks-protocol-zigchain-main/fracks-protocol-zigchain-main/contracts/target/debug/build/serde-1c79e5f01b019171/out/private.rs
+
+/mnt/e/Subhan data/Subhan data/Desktop/Fracks/fracks-protocol-zigchain-main/fracks-protocol-zigchain-main/contracts/target/debug/deps/serde-a67ebbe7e03ff67d.d: /home/subhan/.cargo/registry/src/index.crates.io-6f17d22bba15001f/serde-1.0.228/src/lib.rs /home/subhan/.cargo/registry/src/index.crates.io-6f17d22bba15001f/serde-1.0.228/src/integer128.rs /home/subhan/.cargo/registry/src/index.crates.io-6f17d22bba15001f/serde-1.0.228/src/private/mod.rs /home/subhan/.cargo/registry/src/index.crates.io-6f17d22bba15001f/serde-1.0.228/src/private/de.rs /home/subhan/.cargo/registry/src/index.crates.io-6f17d22bba15001f/serde-1.0.228/src/private/ser.rs /mnt/e/Subhan\ data/Subhan\ data/Desktop/Fracks/fracks-protocol-zigchain-main/fracks-protocol-zigchain-main/contracts/target/debug/build/serde-1c79e5f01b019171/out/private.rs
+
+/home/subhan/.cargo/registry/src/index.crates.io-6f17d22bba15001f/serde-1.0.228/src/lib.rs:
+/home/subhan/.cargo/registry/src/index.crates.io-6f17d22bba15001f/serde-1.0.228/src/integer128.rs:
+/home/subhan/.cargo/registry/src/index.crates.io-6f17d22bba15001f/serde-1.0.228/src/private/mod.rs:
+/home/subhan/.cargo/registry/src/index.crates.io-6f17d22bba15001f/serde-1.0.228/src/private/de.rs:
+/home/subhan/.cargo/registry/src/index.crates.io-6f17d22bba15001f/serde-1.0.228/src/private/ser.rs:
+/mnt/e/Subhan\ data/Subhan\ data/Desktop/Fracks/fracks-protocol-zigchain-main/fracks-protocol-zigchain-main/contracts/target/debug/build/serde-1c79e5f01b019171/out/private.rs:
+
+# env-dep:OUT_DIR=/mnt/e/Subhan data/Subhan data/Desktop/Fracks/fracks-protocol-zigchain-main/fracks-protocol-zigchain-main/contracts/target/debug/build/serde-1c79e5f01b019171/out

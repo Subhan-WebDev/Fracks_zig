@@ -1,0 +1,200 @@
+{
+  "createdAt": "2026-07-12T04:22:22.969Z",
+  "network": {
+    "chainId": "zig-test-2",
+    "rpcEndpoint": "https://public-zigchain-testnet-rpc.numia.xyz",
+    "denom": "uzig"
+  },
+  "deployer": "zig1ug335mpcdn2vpk8p08v4k9z7cqtdg0jj4tqr92",
+  "artifacts": {
+    "claimTopics": {
+      "filename": "claim_topics_registry_cw.wasm",
+      "file": "E:\\Subhan data\\Subhan data\\Desktop\\Fracks\\fracks-protocol-zigchain-main\\fracks-protocol-zigchain-main\\contracts\\target\\wasm32-unknown-unknown\\release\\claim_topics_registry_cw.wasm",
+      "sha256": "8a1f3ee087ccca868252064f5eadcd6c82df43401073f695fd9e8b4288a23ac1",
+      "bytes": 265968
+    },
+    "trustedIssuers": {
+      "filename": "trusted_issuers_registry_cw.wasm",
+      "file": "E:\\Subhan data\\Subhan data\\Desktop\\Fracks\\fracks-protocol-zigchain-main\\fracks-protocol-zigchain-main\\contracts\\target\\wasm32-unknown-unknown\\release\\trusted_issuers_registry_cw.wasm",
+      "sha256": "9ca6f0de46c67869c5a29c84311363dc305cb2cba836ed2a1c7e7aa278d5d79a",
+      "bytes": 303241
+    },
+    "identityStorage": {
+      "filename": "identity_registry_storage_cw.wasm",
+      "file": "E:\\Subhan data\\Subhan data\\Desktop\\Fracks\\fracks-protocol-zigchain-main\\fracks-protocol-zigchain-main\\contracts\\target\\wasm32-unknown-unknown\\release\\identity_registry_storage_cw.wasm",
+      "sha256": "dbbbc3d2147e230783108285de91939368ed01e524e56f2c301cb85b8f9331e6",
+      "bytes": 288801
+    },
+    "identityRegistry": {
+      "filename": "identity_registry_cw.wasm",
+      "file": "E:\\Subhan data\\Subhan data\\Desktop\\Fracks\\fracks-protocol-zigchain-main\\fracks-protocol-zigchain-main\\contracts\\target\\wasm32-unknown-unknown\\release\\identity_registry_cw.wasm",
+      "sha256": "62f8759c2aa5f03f67a42bd170e508eef7e734abbc93c2e44f988616e8af32ac",
+      "bytes": 343582
+    },
+    "compliance": {
+      "filename": "compliance_contract_cw.wasm",
+      "file": "E:\\Subhan data\\Subhan data\\Desktop\\Fracks\\fracks-protocol-zigchain-main\\fracks-protocol-zigchain-main\\contracts\\target\\wasm32-unknown-unknown\\release\\compliance_contract_cw.wasm",
+      "sha256": "aeda088939185db61cc206809a723a3cadad66cedf90584bc4544795ac7be7b2",
+      "bytes": 391512
+    },
+    "token": {
+      "filename": "cw3643_token.wasm",
+      "file": "E:\\Subhan data\\Subhan data\\Desktop\\Fracks\\fracks-protocol-zigchain-main\\fracks-protocol-zigchain-main\\contracts\\target\\wasm32-unknown-unknown\\release\\cw3643_token.wasm",
+      "sha256": "11ae201eaac9e750a97a9ab9178a6e093120fed7ce7f4ae444d1cf5c87d2815e",
+      "bytes": 699583
+    },
+    "factory": {
+      "filename": "trex_factory.wasm",
+      "file": "E:\\Subhan data\\Subhan data\\Desktop\\Fracks\\fracks-protocol-zigchain-main\\fracks-protocol-zigchain-main\\contracts\\target\\wasm32-unknown-unknown\\release\\trex_factory.wasm",
+      "sha256": "e4951dda64c4cda403fe4cba2edfbe4c65a8a12d96c295ffdb4b44eb698b018b",
+      "bytes": 481070
+    },
+    "onchainid": {
+      "filename": "onchainid_cw.wasm",
+      "file": "E:\\Subhan data\\Subhan data\\Desktop\\Fracks\\fracks-protocol-zigchain-main\\fracks-protocol-zigchain-main\\contracts\\target\\wasm32-unknown-unknown\\release\\onchainid_cw.wasm",
+      "sha256": "21ecc2d6f2eaefe0783497532c210439b6f80c250a55e7f619e93bbd504d504e",
+      "bytes": 289477
+    },
+    "maxBalanceModule": {
+      "filename": "max_balance_module.wasm",
+      "file": "E:\\Subhan data\\Subhan data\\Desktop\\Fracks\\fracks-protocol-zigchain-main\\fracks-protocol-zigchain-main\\contracts\\target\\wasm32-unknown-unknown\\release\\max_balance_module.wasm",
+      "sha256": "25f94f8f2c6d2eb463cd347a886236ddc7e3ee8205d39d5b8c5813a5c2b8c453",
+      "bytes": 297118
+    },
+    "maxHoldersModule": {
+      "filename": "max_holders_module.wasm",
+      "file": "E:\\Subhan data\\Subhan data\\Desktop\\Fracks\\fracks-protocol-zigchain-main\\fracks-protocol-zigchain-main\\contracts\\target\\wasm32-unknown-unknown\\release\\max_holders_module.wasm",
+      "sha256": "fc92b1eaa1aaef23f728f6c7001e8f7a629cd36719fe0e6ceda65f857db94a89",
+      "bytes": 292247
+    },
+    "timeLockModule": {
+      "filename": "time_lock_module.wasm",
+      "file": "E:\\Subhan data\\Subhan data\\Desktop\\Fracks\\fracks-protocol-zigchain-main\\fracks-protocol-zigchain-main\\contracts\\target\\wasm32-unknown-unknown\\release\\time_lock_module.wasm",
+      "sha256": "4d82697e14e528941a6d5129e14733e30587c3275e9f2f2d568521ff57af9533",
+      "bytes": 277413
+    },
+    "transferWindowModule": {
+      "filename": "transfer_window_module.wasm",
+      "file": "E:\\Subhan data\\Subhan data\\Desktop\\Fracks\\fracks-protocol-zigchain-main\\fracks-protocol-zigchain-main\\contracts\\target\\wasm32-unknown-unknown\\release\\transfer_window_module.wasm",
+      "sha256": "6934dfefc5e133ee72f5a6fb96adb9280c95118f06e9ae1366c2d25eb029540a",
+      "bytes": 281617
+    },
+    "conditionalTransferModule": {
+      "filename": "conditional_transfer_module.wasm",
+      "file": "E:\\Subhan data\\Subhan data\\Desktop\\Fracks\\fracks-protocol-zigchain-main\\fracks-protocol-zigchain-main\\contracts\\target\\wasm32-unknown-unknown\\release\\conditional_transfer_module.wasm",
+      "sha256": "587e79329f71bc36e6caa09cb95f37ef584968cf0290a3917a288bb3c0527cde",
+      "bytes": 288428
+    }
+  },
+  "codeIds": {
+    "claimTopics": 2453,
+    "trustedIssuers": 2454,
+    "identityStorage": 2455,
+    "identityRegistry": 2456,
+    "compliance": 2457,
+    "token": 2458,
+    "factory": 2459,
+    "onchainid": 2460,
+    "maxBalanceModule": 2461,
+    "maxHoldersModule": 2462,
+    "timeLockModule": 2463,
+    "transferWindowModule": 2464,
+    "conditionalTransferModule": 2465
+  },
+  "addresses": {
+    "identityStorage": "zig1nwjp6es3hpdgh3gm06kuc3s293u44ykad6stkqh44xgvdwzmw7cqapz7c9",
+    "factory": "zig1j2rlxne0yuce8akduv90dtaa4xy2ect5y5pfm565kenm7v3ym4zqs0hmge",
+    "token": "zig1m23hqsw0pw9pxg9qm7juklfjwxhfkx7v9c22psyfymxsxwfcf0qs08eklr",
+    "identityRegistry": "zig1hlrulgsvmup7cf3wwqkvcjrmw2g6ma00jdarru5c2mcmc5ctaeys35wnn9",
+    "trustedIssuersRegistry": "zig1gchvqs00h74l98qpjaw9umk59jz90udratls6ksg2st690szf2zqhvu9qn",
+    "claimTopicsRegistry": "zig1qdsqr36lfgycxd57l4a6mgj2l5cey7kuzzpsajl3d7fdk7f4qdkqka2y4t",
+    "compliance": "zig1myakk5gftw59z4e768uxq7ewgdw5cl0m25cdm7jfvq4dvtampvnqvndnan",
+    "complianceAgent": "zig1ug335mpcdn2vpk8p08v4k9z7cqtdg0jj4tqr92",
+    "maxBalanceModuleAddress": "zig12edkvaeh0q6x7trknwjrltqg3vr5trnq5vg7ltfmsrsa5amn48sqed8hwl",
+    "maxHoldersModuleAddress": "zig1uzx3tq5f95rglyga5wl78vlzgdeh7gw9flhqh2lwua9t4l9m83csyhwj4j",
+    "timeLockModuleAddress": "zig10053xlfap6w54jeuashfzxgdmx7qqkeev5jjlgxyc4ecxehpmgzsamk5m6",
+    "transferWindowModuleAddress": "zig1078kuvclrl50q02j65qa6s8n5wn5t6kygm0kxz9xjv7a6w24emms5nwwnk",
+    "conditionalTransferModuleAddress": "zig1t5up6vgvrusupdcu3ly23fwnxtee8r3uc0l84t62fec7nrd0t88q80a65g",
+    "testOnchainId": "zig1erp88yvs3ryhq3838g54nyp0s3vq83cqx88lehe5nczh7cruqcqs4a5y6a"
+  },
+  "transactions": {
+    "upload_claimTopics": "43CA6CC3681EC672AD10D2F648764DF1EEE497BC7D239445A65CBAFA55C03213",
+    "upload_trustedIssuers": "81ABDBA7E9C1B18F18D0AB8F9EBC725D81CD70596BF916F77BA2D4A170B5CCBF",
+    "upload_identityStorage": "8A368ABA2B80FC9F3A789CF18A6B28B580522B7760940F574167B1261D93743F",
+    "upload_identityRegistry": "563C23ADFC665284EE07A58B19B777DDAECE1FFFBCFDB0C244C0C45FF8DF6608",
+    "upload_compliance": "C7A3A695A82E09F4D11DD08B61D9E2F4F076D2070582AF3540A54504B2083EA5",
+    "upload_token": "6868A394769288FB7DB397575C669F0599E8423CE8FD5323EEE105CF1EB376DB",
+    "upload_factory": "3A84CB6B0EB19876CBE1E688EA38FC8A02FD72FA7D2257C0EB388A7559BD2A8A",
+    "upload_onchainid": "CBF93C14CC042D32AD33E485B92D1620002D2277B81620E3ACB44D814E94BF54",
+    "upload_maxBalanceModule": "FD9193580C350D453FF7E0F150CD0863978FE4E3AA620E35C44866C301686A80",
+    "upload_maxHoldersModule": "827E6FC1F3261AA586F10E3C7CB08D7F7FFA1DE186A9703B17A74DC5B09251FC",
+    "upload_timeLockModule": "9207F002CF26157A1D5B33C58E89B53C83634017B1D7C71EBBD08F0FE1B4E4FE",
+    "upload_transferWindowModule": "00229ED82B4DA885B60950EEE2ACF102E9BF8933FB8CD17A1DCF9645730A20F8",
+    "upload_conditionalTransferModule": "387B95503B1F59F9415C855BA2A0CAC7490358ACF73B46D0BC48E752D2C5195F",
+    "instantiateIdentityStorage": "E8BEC290447A8EE5618C5988211C79D04694488392E30EBFC797579F5ED3660D",
+    "instantiateFactory": "7F9AFBF1AE1FBFD30B06C2CBB679471972BF312556F934EE46959FE1384185EF",
+    "createTokenSuite": "F890A886DECEB0C52E6C2A634C7E22549CB5CAB422A7C44FB13EAA06B4766488",
+    "bindIrToIrs": "F3839BA375759D830DC59E42E556089B8F053808BAFDCE83B825264BED37666E",
+    "instantiateTestOnchainId": "37808421C20869EFAD0982EBB630CC2C6AF961C286B7CC3C51A9B9851C6091FD",
+    "claimTopic1": "443BE51F85EF7FAD53E7174EB0AE0AE9B110FF53850B1303BC1BB83611547DCD",
+    "claimTopic2": "AB5E7FFE987AE733460FAFB672B21909AF216706982CE5A3DF948E69A6775AD3",
+    "storeTestIdentity": "EBE4F662B8AA0192500A4A186A23DAF5D7751139651D8AB18D9006CE14A491F9",
+    "createAsset": "A35BE8AB72EC00F8B88A3A8DFD522A154B8C4B536551734B299ACF85CCDAC3A6",
+    "testMint": "0E0C99654BD706075940697CDE279043EB0457700F0834A57973F58C85599C21"
+  },
+  "verification": {
+    "eligibility": {
+      "verified": true,
+      "reason": null
+    },
+    "balance": "1000",
+    "totalSupply": "1000",
+    "asset": {
+      "asset_id": 1,
+      "reference_id": "FRESH-TEST-ASSET-001",
+      "description": "Fresh repaired test asset",
+      "legal_owner": "zig1ug335mpcdn2vpk8p08v4k9z7cqtdg0jj4tqr92",
+      "metadata": null,
+      "total_tokenized": "1000"
+    },
+    "compliance": {
+      "owner": "zig1ug335mpcdn2vpk8p08v4k9z7cqtdg0jj4tqr92",
+      "identity_registry": "zig1hlrulgsvmup7cf3wwqkvcjrmw2g6ma00jdarru5c2mcmc5ctaeys35wnn9",
+      "bound_token": "zig1m23hqsw0pw9pxg9qm7juklfjwxhfkx7v9c22psyfymxsxwfcf0qs08eklr",
+      "allowed_countries": [
+        "586"
+      ],
+      "module_count": 5
+    },
+    "modules": {
+      "modules": [
+        {
+          "address": "zig10053xlfap6w54jeuashfzxgdmx7qqkeev5jjlgxyc4ecxehpmgzsamk5m6",
+          "name": "time_lock_module"
+        },
+        {
+          "address": "zig1078kuvclrl50q02j65qa6s8n5wn5t6kygm0kxz9xjv7a6w24emms5nwwnk",
+          "name": "transfer_window_module"
+        },
+        {
+          "address": "zig12edkvaeh0q6x7trknwjrltqg3vr5trnq5vg7ltfmsrsa5amn48sqed8hwl",
+          "name": "max_balance_module"
+        },
+        {
+          "address": "zig1t5up6vgvrusupdcu3ly23fwnxtee8r3uc0l84t62fec7nrd0t88q80a65g",
+          "name": "conditional_transfer_module"
+        },
+        {
+          "address": "zig1uzx3tq5f95rglyga5wl78vlzgdeh7gw9flhqh2lwua9t4l9m83csyhwj4j",
+          "name": "max_holders_module"
+        }
+      ]
+    },
+    "roles": {
+      "owner": "zig1ug335mpcdn2vpk8p08v4k9z7cqtdg0jj4tqr92",
+      "issuer": "zig1ug335mpcdn2vpk8p08v4k9z7cqtdg0jj4tqr92",
+      "controller": "zig1ug335mpcdn2vpk8p08v4k9z7cqtdg0jj4tqr92"
+    },
+    "completedAt": "2026-07-12T04:24:40.977Z"
+  }
+}

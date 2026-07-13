@@ -1,0 +1,568 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String   @id @default(uuid())
+  email         String   @unique
+  passwordHash  String
+  walletAddress String?  @unique
+  roles         String[]
+  requestedRole String?
+  roleStatus    String   @default("PENDING")
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  sessions           Session[]
+  ownedOrganizations Organization[]       @relation("OrganizationOwner")
+  memberships        OrganizationMember[]
+  onboardingRequests OnboardingRequest[]  @relation("OnboardingApplicant")
+  reviewedOnboarding OnboardingRequest[]  @relation("OnboardingReviewer")
+  investorProfile    InvestorProfile?
+  assetApplications  AssetApplication[]   @relation("AssetApplicant")
+  reviewedAssets     AssetApplication[]   @relation("AssetReviewer")
+  purchaseRequests   PurchaseRequest[]    @relation("InvestorPurchases")
+  providerReviews    ClaimReviewTask[]    @relation("ProviderReviewer")
+  uploadedDocuments  PlatformDocument[]   @relation("DocumentOwner")
+  walletChallenges   WalletChallenge[]
+}
+
+model WalletChallenge {
+  id            String    @id @default(uuid())
+  userId        String
+  walletAddress String
+  nonce         String    @unique
+  expiresAt     DateTime
+  usedAt        DateTime?
+  createdAt     DateTime  @default(now())
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, walletAddress, expiresAt])
+}
+
+model Session {
+  id               String   @id @default(uuid())
+  userId           String
+  refreshTokenHash String
+  expiresAt        DateTime
+  createdAt        DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Asset {
+  id                     String    @id @default(uuid())
+  factoryAssetId         Int?
+  tokenContract          String    @unique
+  identityRegistry       String?
+  trustedIssuersRegistry String?
+  claimTopicsRegistry    String?
+  complianceContract     String?
+  complianceModules      Json?
+  tokenOwner             String?
+  tokenIssuer            String?
+  tokenController        String?
+  referenceId            String?
+  name                   String
+  symbol                 String
+  description            String?
+  issuerWallet           String?
+  legalOwner             String?
+  metadata               Json?
+  deployedAt             DateTime?
+  lifecycleState         String    @default("ISSUED")
+  createdAt              DateTime  @default(now())
+  updatedAt              DateTime  @updatedAt
+}
+
+model TokenState {
+  id            String   @id @default(uuid())
+  tokenContract String   @unique
+  name          String
+  symbol        String
+  decimals      Int
+  totalSupply   String
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model TokenAsset {
+  id             String   @id @default(uuid())
+  tokenContract  String
+  assetId        Int
+  referenceId    String
+  description    String
+  legalOwner     String
+  metadata       Json?
+  totalTokenized String
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@unique([tokenContract, assetId])
+}
+
+model TokenBalance {
+  id            String   @id @default(uuid())
+  tokenContract String
+  walletAddress String
+  balance       String
+  updatedAt     DateTime @updatedAt
+
+  @@unique([tokenContract, walletAddress])
+}
+
+model IssuanceRequest {
+  id            String   @id @default(uuid())
+  requestId     Int // On-chain request ID
+  tokenContract String
+  assetId       Int
+  recipient     String
+  amount        String
+  requester     String
+  status        String   @default("PENDING") // PENDING | APPROVED | REJECTED
+  reason        String?
+  txHash        String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  // Approval fields
+  approvedAt DateTime?
+  approvedBy String?
+
+  // Rejection fields
+  rejectedAt      DateTime?
+  rejectedBy      String?
+  rejectionReason String?
+
+  @@unique([tokenContract, requestId])
+  @@index([tokenContract])
+  @@index([status])
+  @@index([requester])
+  @@index([recipient])
+}
+
+model RedemptionRequest {
+  id            String   @id @default(uuid())
+  requestId     Int // On-chain request ID
+  tokenContract String
+  assetId       Int
+  requester     String
+  amount        String
+  reason        String?
+  status        String   @default("PENDING") // PENDING | APPROVED | REJECTED
+  txHash        String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  // Approval fields
+  approvedAt DateTime?
+  approvedBy String?
+
+  // Rejection fields
+  rejectedAt      DateTime?
+  rejectedBy      String?
+  rejectionReason String?
+
+  @@unique([tokenContract, requestId])
+  @@index([tokenContract])
+  @@index([status])
+  @@index([requester])
+}
+
+model ComplianceRule {
+  id               String   @id @default(uuid())
+  allowedCountries String[]
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
+
+model TransferLimit {
+  id        String   @id @default(uuid())
+  address   String   @unique
+  limit     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model TrackedWallet {
+  id            String   @id @default(uuid())
+  walletAddress String   @unique
+  label         String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model IndexerState {
+  id        String    @id @default(uuid())
+  status    String
+  error     String?
+  lastRunAt DateTime?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model ActivityLog {
+  id          String   @id @default(uuid())
+  actionType  String
+  actorUserId String?
+  actorWallet String?
+  entityType  String?
+  entityId    String?
+  assetId     String?
+  oldValue    Json?
+  newValue    Json?
+  reason      String?
+  txHash      String?
+  createdAt   DateTime @default(now())
+}
+
+model IdentitySnapshot {
+  id          String   @id @default(uuid())
+  wallet      String
+  claimTopics String[]
+  verified    Boolean  @default(false)
+  country     String?
+  createdAt   DateTime @default(now())
+}
+
+model KycApplication {
+  id            String  @id @default(uuid())
+  walletAddress String  @unique
+  email         String?
+  fullName      String
+  dateOfBirth   String?
+  nationality   String
+  country       String
+  addressLine1  String
+  addressLine2  String?
+  city          String
+  state         String?
+  postalCode    String
+  phoneNumber   String?
+
+  // Document references
+  idDocumentUrl     String?
+  proofOfAddressUrl String?
+  selfieUrl         String?
+
+  // Application status
+  status          String    @default("PENDING") // PENDING | APPROVED | REJECTED | UNDER_REVIEW
+  submittedAt     DateTime  @default(now())
+  reviewedAt      DateTime?
+  reviewedBy      String?
+  rejectionReason String?
+
+  // OnchainID tracking
+  onchainIdAddress String?
+  onchainIdCreated Boolean @default(false)
+
+  // Metadata
+  notes     String?
+  riskScore Int? // 0-100
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([walletAddress])
+  @@index([status])
+  @@index([submittedAt])
+}
+
+model KycDocument {
+  id            String    @id @default(uuid())
+  applicationId String
+  documentType  String // ID_CARD | PASSPORT | DRIVERS_LICENSE | PROOF_OF_ADDRESS | SELFIE
+  fileName      String
+  fileUrl       String
+  fileSize      Int
+  mimeType      String
+  uploadedAt    DateTime  @default(now())
+  verified      Boolean   @default(false)
+  verifiedBy    String?
+  verifiedAt    DateTime?
+
+  @@index([applicationId])
+}
+
+model Organization {
+  id                 String               @id @default(uuid())
+  type               String
+  legalName          String
+  displayName        String
+  jurisdiction       String?
+  registrationNumber String?
+  website            String?
+  status             String               @default("PENDING")
+  ownerUserId        String
+  createdAt          DateTime             @default(now())
+  updatedAt          DateTime             @updatedAt
+  owner              User                 @relation("OrganizationOwner", fields: [ownerUserId], references: [id])
+  members            OrganizationMember[]
+  onboardingRequests OnboardingRequest[]
+  providerProfile    ProviderProfile?
+  assetApplications  AssetApplication[]
+
+  @@index([ownerUserId])
+  @@index([type, status])
+}
+
+model OrganizationMember {
+  id             String       @id @default(uuid())
+  organizationId String
+  userId         String
+  roles          String[]
+  createdAt      DateTime     @default(now())
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  user           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([organizationId, userId])
+  @@index([userId])
+}
+
+model OnboardingRequest {
+  id               String        @id @default(uuid())
+  applicantUserId  String
+  organizationId   String?
+  requestedRole    String
+  status           String        @default("SUBMITTED")
+  profile          Json
+  submittedAt      DateTime      @default(now())
+  reviewedAt       DateTime?
+  reviewedByUserId String?
+  rejectionReason  String?
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+  applicant        User          @relation("OnboardingApplicant", fields: [applicantUserId], references: [id])
+  organization     Organization? @relation(fields: [organizationId], references: [id])
+  reviewedBy       User?         @relation("OnboardingReviewer", fields: [reviewedByUserId], references: [id])
+
+  @@index([status, requestedRole])
+  @@index([applicantUserId])
+}
+
+model ProviderProfile {
+  id                 String                     @id @default(uuid())
+  organizationId     String                     @unique
+  kind               String
+  walletAddress      String                     @unique
+  supportedTopics    Int[]
+  supportedCountries String[]
+  status             String                     @default("ACTIVE")
+  approvedAt         DateTime?
+  createdAt          DateTime                   @default(now())
+  updatedAt          DateTime                   @updatedAt
+  organization       Organization               @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  assetAssignments   AssetApplicationProvider[]
+  claimReviewTasks   ClaimReviewTask[]
+
+  @@index([kind, status])
+}
+
+model InvestorProfile {
+  id                 String            @id @default(uuid())
+  userId             String            @unique
+  walletAddress      String            @unique
+  onchainIdAddress   String?           @unique
+  countryCode        String
+  fullLegalName      String?
+  email              String?
+  dateOfBirth        String?
+  nationality        String?
+  residentialCountry String?
+  phoneNumber        String?
+  occupation         String?
+  sourceOfFunds      String?
+  governmentIdType   String?
+  governmentIdNumber String?
+  address            Json?
+  documentMetadata   Json?
+  kycProfileStatus   String            @default("INCOMPLETE")
+  createdAt          DateTime          @default(now())
+  updatedAt          DateTime          @updatedAt
+  user               User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  purchaseRequests   PurchaseRequest[]
+
+  @@index([onchainIdAddress])
+}
+
+model PlatformDocument {
+  id           String   @id @default(uuid())
+  ownerUserId  String
+  scope        String
+  category     String
+  originalName String
+  mimeType     String
+  size         Int
+  storageKey   String   @unique
+  storageProvider String @default("local")
+  createdAt    DateTime @default(now())
+  owner        User     @relation("DocumentOwner", fields: [ownerUserId], references: [id], onDelete: Cascade)
+
+  @@index([ownerUserId, scope])
+}
+
+model AssetApplication {
+  id                     String                     @id @default(uuid())
+  applicantUserId        String
+  issuerOrganizationId   String
+  status                 String                     @default("DRAFT")
+  tokenMode              String                     @default("PERMISSIONED")
+  version                Int                        @default(1)
+  referenceId            String
+  name                   String
+  symbol                 String
+  decimals               Int                        @default(6)
+  assetCategory          String?
+  description            String
+  legalOwner             String
+  tokenOwner             String
+  tokenIssuer            String
+  tokenController        String
+  complianceAgentWallet  String
+  metadata               Json?
+  requiredClaimTopics    Int[]
+  complianceConfig       Json
+  initialSupply          String?
+  initialHolder          String?
+  mintingCap             String?
+  documentMetadata       Json?
+  submittedAt            DateTime?
+  reviewedAt             DateTime?
+  reviewedByUserId       String?
+  rejectionReason        String?
+  deploymentTxHash       String?                    @unique
+  deploymentIntentAt     DateTime?
+  deployedFactoryAssetId Int?
+  deployedTokenContract  String?                    @unique
+  createdAt              DateTime                   @default(now())
+  updatedAt              DateTime                   @updatedAt
+  applicant              User                       @relation("AssetApplicant", fields: [applicantUserId], references: [id])
+  issuerOrganization     Organization               @relation(fields: [issuerOrganizationId], references: [id])
+  reviewedBy             User?                      @relation("AssetReviewer", fields: [reviewedByUserId], references: [id])
+  providers              AssetApplicationProvider[]
+  purchaseRequests       PurchaseRequest[]
+  chainTransactions      ChainTransaction[]
+
+  @@index([status, submittedAt])
+  @@index([applicantUserId])
+  @@index([issuerOrganizationId])
+}
+
+model AssetApplicationProvider {
+  id                 String           @id @default(uuid())
+  assetApplicationId String
+  providerProfileId  String
+  claimTopics        Int[]
+  createdAt          DateTime         @default(now())
+  assetApplication   AssetApplication @relation(fields: [assetApplicationId], references: [id], onDelete: Cascade)
+  providerProfile    ProviderProfile  @relation(fields: [providerProfileId], references: [id])
+
+  @@unique([assetApplicationId, providerProfileId])
+  @@index([providerProfileId])
+}
+
+model PurchaseRequest {
+  id                  String             @id @default(uuid())
+  investorUserId      String
+  investorProfileId   String
+  assetApplicationId  String
+  amount              String
+  status              String             @default("SUBMITTED")
+  kycSnapshot         Json
+  missingClaimTopics  Int[]
+  settlementStatus    String             @default("NOT_REQUIRED")
+  settlementReference String?
+  identityTxHash      String?
+  mintTxHash          String?
+  mintBalanceBefore   String?
+  mintIntentAt        DateTime?
+  rejectionReason     String?
+  submittedAt         DateTime           @default(now())
+  updatedAt           DateTime           @updatedAt
+  investor            User               @relation("InvestorPurchases", fields: [investorUserId], references: [id])
+  investorProfile     InvestorProfile    @relation(fields: [investorProfileId], references: [id])
+  assetApplication    AssetApplication   @relation(fields: [assetApplicationId], references: [id])
+  claimReviews        ClaimReviewTask[]
+  chainTransactions   ChainTransaction[]
+
+  @@index([status, submittedAt])
+  @@index([investorUserId])
+  @@index([assetApplicationId])
+}
+
+model ClaimReviewTask {
+  id                String          @id @default(uuid())
+  purchaseRequestId String
+  providerProfileId String
+  topic             Int
+  status            String          @default("PENDING")
+  reviewedByUserId  String?
+  evidenceReference String?
+  expiresAt         DateTime?
+  claimTxHash       String?
+  rejectionReason   String?
+  reviewedAt        DateTime?
+  createdAt         DateTime        @default(now())
+  updatedAt         DateTime        @updatedAt
+  purchaseRequest   PurchaseRequest @relation(fields: [purchaseRequestId], references: [id], onDelete: Cascade)
+  providerProfile   ProviderProfile @relation(fields: [providerProfileId], references: [id])
+  reviewedBy        User?           @relation("ProviderReviewer", fields: [reviewedByUserId], references: [id])
+
+  @@unique([purchaseRequestId, topic])
+  @@index([providerProfileId, status])
+}
+
+model ChainTransaction {
+  id                 String            @id @default(uuid())
+  txHash             String            @unique
+  chainId            String
+  actionType         String
+  status             String            @default("PENDING")
+  actorWallet        String
+  expectedContract   String?
+  expectedMessage    Json?
+  blockHeight        Int?
+  code               Int?
+  rawLog             String?
+  assetApplicationId String?
+  purchaseRequestId  String?
+  createdAt          DateTime          @default(now())
+  confirmedAt        DateTime?
+  updatedAt          DateTime          @updatedAt
+  assetApplication   AssetApplication? @relation(fields: [assetApplicationId], references: [id])
+  purchaseRequest    PurchaseRequest?  @relation(fields: [purchaseRequestId], references: [id])
+  events             ChainEvent[]
+
+  @@index([status, createdAt])
+  @@index([assetApplicationId])
+  @@index([purchaseRequestId])
+}
+
+model ChainEvent {
+  id              String           @id @default(uuid())
+  transactionId   String
+  eventIndex      Int
+  eventType       String
+  contractAddress String?
+  attributes      Json
+  createdAt       DateTime         @default(now())
+  transaction     ChainTransaction @relation(fields: [transactionId], references: [id], onDelete: Cascade)
+
+  @@unique([transactionId, eventIndex])
+  @@index([eventType, contractAddress])
+}
+
+model IndexerCheckpoint {
+  id            String    @id @default(uuid())
+  chainId       String    @unique
+  lastHeight    Int       @default(0)
+  lastBlockHash String?
+  lastIndexedAt DateTime?
+  error         String?
+  updatedAt     DateTime  @updatedAt
+}

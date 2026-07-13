@@ -1,0 +1,10 @@
+/mnt/e/Subhan data/Subhan data/Desktop/Fracks/fracks-protocol-zigchain-main/fracks-protocol-zigchain-main/contracts/target/release/deps/libversion_check-8865ee4780367a9d.rmeta: /home/subhan/.cargo/registry/src/index.crates.io-6f17d22bba15001f/version_check-0.9.5/src/lib.rs /home/subhan/.cargo/registry/src/index.crates.io-6f17d22bba15001f/version_check-0.9.5/src/version.rs /home/subhan/.cargo/registry/src/index.crates.io-6f17d22bba15001f/version_check-0.9.5/src/channel.rs /home/subhan/.cargo/registry/src/index.crates.io-6f17d22bba15001f/version_check-0.9.5/src/date.rs
+
+/mnt/e/Subhan data/Subhan data/Desktop/Fracks/fracks-protocol-zigchain-main/fracks-protocol-zigchain-main/contracts/target/release/deps/libversion_check-8865ee4780367a9d.rlib: /home/subhan/.cargo/registry/src/index.crates.io-6f17d22bba15001f/version_check-0.9.5/src/lib.rs /home/subhan/.cargo/registry/src/index.crates.io-6f17d22bba15001f/version_check-0.9.5/src/version.rs /home/subhan/.cargo/registry/src/index.crates.io-6f17d22bba15001f/version_check-0.9.5/src/channel.rs /home/subhan/.cargo/registry/src/index.crates.io-6f17d22bba15001f/version_check-0.9.5/src/date.rs
+
+/mnt/e/Subhan data/Subhan data/Desktop/Fracks/fracks-protocol-zigchain-main/fracks-protocol-zigchain-main/contracts/target/release/deps/version_check-8865ee4780367a9d.d: /home/subhan/.cargo/registry/src/index.crates.io-6f17d22bba15001f/version_check-0.9.5/src/lib.rs /home/subhan/.cargo/registry/src/index.crates.io-6f17d22bba15001f/version_check-0.9.5/src/version.rs /home/subhan/.cargo/registry/src/index.crates.io-6f17d22bba15001f/version_check-0.9.5/src/channel.rs /home/subhan/.cargo/registry/src/index.crates.io-6f17d22bba15001f/version_check-0.9.5/src/date.rs
+
+/home/subhan/.cargo/registry/src/index.crates.io-6f17d22bba15001f/version_check-0.9.5/src/lib.rs:
+/home/subhan/.cargo/registry/src/index.crates.io-6f17d22bba15001f/version_check-0.9.5/src/version.rs:
+/home/subhan/.cargo/registry/src/index.crates.io-6f17d22bba15001f/version_check-0.9.5/src/channel.rs:
+/home/subhan/.cargo/registry/src/index.crates.io-6f17d22bba15001f/version_check-0.9.5/src/date.rs:

@@ -1,0 +1,61 @@
+# ============================================================================
+# MISSING FILE: your repo has no workspace manifest, but every contract's
+# Cargo.toml references `workspace = true` dependencies.
+#
+# Copy this file to:  contracts/Cargo.toml
+# Adjust versions to match whatever you compiled against locally.
+# ============================================================================
+[workspace]
+resolver = "2"
+members = [
+    "claim_topics_registry",
+    "compliance_contract",
+    "cw3643-token",
+    "identity_registry",
+    "identity_registry_storage",
+    "onchainid",
+    "trex_factory",
+    "trusted_issuers_registry",
+    # --- new compliance modules ---
+    "max_balance_module",
+    "max_holders_module",
+    "time_lock_module",
+    "transfer_window_module",
+    "conditional_transfer_module",
+]
+
+[workspace.package]
+version = "0.1.0"
+authors = ["Fracks"]
+edition = "2021"
+repository = "https://github.com/Subhan-WebDev/Fracks_zig"
+license = "Apache-2.0"
+
+[workspace.dependencies]
+cosmwasm-std = { version = "2.1", features = ["cosmwasm_2_0"] }
+cosmwasm-schema = "2.1"
+cw-storage-plus = "2.0"
+cw2 = "2.0"
+schemars = "0.8"
+serde = { version = "1.0", features = ["derive"] }
+thiserror = "1.0"
+cw-multi-test = "=2.1.0"
+base64ct = { version = "1.6.0", features = ["alloc"] }
+bech32 = "0.11.0"
+
+serde_json = "1.0"
+identity_registry_cw = { path = "identity_registry" }
+trusted_issuers_registry_cw = { path = "trusted_issuers_registry" }
+claim_topics_registry_cw = { path = "claim_topics_registry" }
+onchainid_cw = { path = "onchainid" }
+compliance_contract_cw = { path = "compliance_contract" }
+
+
+[profile.release]
+opt-level = 3
+debug = false
+lto = true
+rpath = false
+codegen-units = 1
+panic = "abort"
+overflow-checks = true

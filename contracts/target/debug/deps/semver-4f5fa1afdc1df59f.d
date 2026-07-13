@@ -1,0 +1,11 @@
+/mnt/e/Subhan data/Subhan data/Desktop/Fracks/fracks-protocol-zigchain-main/fracks-protocol-zigchain-main/contracts/target/debug/deps/libsemver-4f5fa1afdc1df59f.rmeta: /home/subhan/.cargo/registry/src/index.crates.io-6f17d22bba15001f/semver-1.0.28/src/lib.rs /home/subhan/.cargo/registry/src/index.crates.io-6f17d22bba15001f/semver-1.0.28/src/display.rs /home/subhan/.cargo/registry/src/index.crates.io-6f17d22bba15001f/semver-1.0.28/src/error.rs /home/subhan/.cargo/registry/src/index.crates.io-6f17d22bba15001f/semver-1.0.28/src/eval.rs /home/subhan/.cargo/registry/src/index.crates.io-6f17d22bba15001f/semver-1.0.28/src/identifier.rs /home/subhan/.cargo/registry/src/index.crates.io-6f17d22bba15001f/semver-1.0.28/src/impls.rs /home/subhan/.cargo/registry/src/index.crates.io-6f17d22bba15001f/semver-1.0.28/src/parse.rs
+
+/mnt/e/Subhan data/Subhan data/Desktop/Fracks/fracks-protocol-zigchain-main/fracks-protocol-zigchain-main/contracts/target/debug/deps/semver-4f5fa1afdc1df59f.d: /home/subhan/.cargo/registry/src/index.crates.io-6f17d22bba15001f/semver-1.0.28/src/lib.rs /home/subhan/.cargo/registry/src/index.crates.io-6f17d22bba15001f/semver-1.0.28/src/display.rs /home/subhan/.cargo/registry/src/index.crates.io-6f17d22bba15001f/semver-1.0.28/src/error.rs /home/subhan/.cargo/registry/src/index.crates.io-6f17d22bba15001f/semver-1.0.28/src/eval.rs /home/subhan/.cargo/registry/src/index.crates.io-6f17d22bba15001f/semver-1.0.28/src/identifier.rs /home/subhan/.cargo/registry/src/index.crates.io-6f17d22bba15001f/semver-1.0.28/src/impls.rs /home/subhan/.cargo/registry/src/index.crates.io-6f17d22bba15001f/semver-1.0.28/src/parse.rs
+
+/home/subhan/.cargo/registry/src/index.crates.io-6f17d22bba15001f/semver-1.0.28/src/lib.rs:
+/home/subhan/.cargo/registry/src/index.crates.io-6f17d22bba15001f/semver-1.0.28/src/display.rs:
+/home/subhan/.cargo/registry/src/index.crates.io-6f17d22bba15001f/semver-1.0.28/src/error.rs:
+/home/subhan/.cargo/registry/src/index.crates.io-6f17d22bba15001f/semver-1.0.28/src/eval.rs:
+/home/subhan/.cargo/registry/src/index.crates.io-6f17d22bba15001f/semver-1.0.28/src/identifier.rs:
+/home/subhan/.cargo/registry/src/index.crates.io-6f17d22bba15001f/semver-1.0.28/src/impls.rs:
+/home/subhan/.cargo/registry/src/index.crates.io-6f17d22bba15001f/semver-1.0.28/src/parse.rs:

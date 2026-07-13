@@ -1,0 +1,6 @@
+/mnt/e/Subhan data/Subhan data/Desktop/Fracks/fracks-protocol-zigchain-main/fracks-protocol-zigchain-main/contracts/target/debug/deps/libdyn_clone-425ccb55ab2cb302.rmeta: /home/subhan/.cargo/registry/src/index.crates.io-6f17d22bba15001f/dyn-clone-1.0.20/src/lib.rs /home/subhan/.cargo/registry/src/index.crates.io-6f17d22bba15001f/dyn-clone-1.0.20/src/macros.rs
+
+/mnt/e/Subhan data/Subhan data/Desktop/Fracks/fracks-protocol-zigchain-main/fracks-protocol-zigchain-main/contracts/target/debug/deps/dyn_clone-425ccb55ab2cb302.d: /home/subhan/.cargo/registry/src/index.crates.io-6f17d22bba15001f/dyn-clone-1.0.20/src/lib.rs /home/subhan/.cargo/registry/src/index.crates.io-6f17d22bba15001f/dyn-clone-1.0.20/src/macros.rs
+
+/home/subhan/.cargo/registry/src/index.crates.io-6f17d22bba15001f/dyn-clone-1.0.20/src/lib.rs:
+/home/subhan/.cargo/registry/src/index.crates.io-6f17d22bba15001f/dyn-clone-1.0.20/src/macros.rs:

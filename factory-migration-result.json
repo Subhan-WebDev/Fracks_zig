@@ -1,0 +1,10 @@
+{
+  "factoryAddress": "zig1j2rlxne0yuce8akduv90dtaa4xy2ect5y5pfm565kenm7v3ym4zqs0hmge",
+  "admin": "zig1ug335mpcdn2vpk8p08v4k9z7cqtdg0jj4tqr92",
+  "previousCodeId": 2459,
+  "newCodeId": 2466,
+  "wasmSha256": "cb1223fc59b04d388ea03429bd74846cfc905fd88e6f341a381be5e9a5a66ac8",
+  "storeTxHash": "09FF4ECCF77A7A8A02B9A9EE455979A792BA8DDD62CAB8A8BB1D6D5D144CBBBF",
+  "migrateTxHash": "664C35C4AD62233F1A6631ED872C82E3CABA8985EA6EA2D7623F47A42739BAFC",
+  "migratedAt": "2026-07-13T14:08:47.580Z"
+}
